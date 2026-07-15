@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-ops-black text-white font-body antialiased;
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(112, 125, 69, 0.10), transparent 45%),
+    radial-gradient(circle at 100% 30%, rgba(212, 175, 55, 0.06), transparent 40%);
+  background-attachment: fixed;
+}
+
+/* Subtle tactical grid backdrop used behind panels */
+.ops-grid {
+  background-image: linear-gradient(rgba(212,175,55,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,175,55,0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Stencil-style section labels */
+.stencil {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0f0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #454e2a;
+  border-radius: 8px;
+}
+
+/* Focus visibility for keyboard / accessibility use */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- */
+/* PRINT STYLESHEET                                                  */
+/* Only the #printable-duty-card block is shown when printing, so    */
+/* the IC can print the generated duty order directly onto plain     */
+/* paper for the notice board without app chrome / nav bleeding in.  */
+/* ---------------------------------------------------------------- */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-duty-card, #printable-duty-card * {
+    visibility: visible;
+  }
+  #printable-duty-card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+  #printable-duty-card * {
+    color: black !important;
+    background: transparent !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
